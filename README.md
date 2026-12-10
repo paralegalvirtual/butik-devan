@@ -19,6 +19,23 @@ otomatis saat checkout. Variabel lingkungan: `PORT`, `ADMIN_PASSWORD`
 Mode statis lama tetap bisa: buka `index.html` langsung / `python -m http.server 5174`
 (data hanya di browser masing-masing, tanpa sinkron).
 
+## Deploy online (URL publik) via Render
+Repo ini sudah ter-push ke GitHub (`paralegalvirtual/butik-devan`, private) dan ada
+`render.yaml`, jadi deploy backend-nya 1-klik dari GitHub:
+
+1. Daftar/masuk di render.com dengan akun GitHub yang sama.
+2. **New → Blueprint** → pilih repo `butik-devan` → isi `ADMIN_PASSWORD`
+   (password dashboard penjual; kosongkan = `admin123`, segera ganti).
+3. Deploy → dapat URL publik `https://butik-devan-….onrender.com`
+   (toko di `/`, dashboard penjual di `/admin.html`).
+
+Keuntungan online: bisa dibagikan ke WhatsApp/Instagram, dibuka pembeli dari mana
+saja (tidak harus satu Wi-Fi), dan menyala 24 jam tanpa laptop. Catatan paket
+gratis Render: layanan bisa tertidur saat idle (muat pertama ±1 menit), dan
+disk-nya ephemeral — database bisa ter-reset ke data awal saat deploy ulang;
+untuk data permanen tambahkan Persistent Disk / naik plan berbayar.
+Alternatif setara: Railway, Fly.io, atau VPS (Node 22 + `node server.mjs`).
+
 ## Tampilan ala Marketplace (Shopee/Tokopedia)
 Header oranye gradien + kolom pencarian putih, header toko sederhana ala halaman
 toko Shopee (avatar, nama toko, tagline Inggris, lokasi, rating & jumlah produk,

@@ -1,0 +1,14 @@
+# Blueprint Render — deploy backend Butik DEVAN (toko + dashboard + API + SQLite)
+# Pakai dari dashboard Render: New > Blueprint > pilih repo paralegalvirtual/butik-devan
+services:
+  - type: web
+    name: butik-devan
+    runtime: node
+    plan: free
+    buildCommand: "npm install --omit=dev"
+    startCommand: "node server.mjs"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD
+        sync: false
