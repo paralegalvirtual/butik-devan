@@ -99,6 +99,24 @@ penjual membuka URL-nya langsung), terkunci kata sandi:
   localStorage perangkat penjual). Untuk toko online sungguhan tetap perlu backend
   agar data penjual & pembeli tersinkron dan akun benar-benar aman di server.
 
+## Dashboard HP via GitHub (setelah token terhubung)
+Halaman toko di GitHub Pages memuat data dari `products.json` + `settings.json`
+di repo. Dashboard (`admin.html`) di HP bisa menyimpan langsung ke repo itu
+lewat GitHub Contents API — cukup masukkan token sekali:
+
+1. GitHub → Settings → Developer settings → Fine-grained tokens → Generate:
+   Resource owner `paralegalvirtual`, Repository-only `butik-devan`,
+   Permissions **Contents: Read and write** (Metadata: Read-only otomatis).
+2. Di dashboard HP: Pengaturan Profil Toko → isi **Token GitHub** → **Simpan Pengaturan**
+   → **Tes Koneksi GitHub** sampai muncul “GitHub terhubung”.
+3. Tambah/edit produk seperti biasa — perubahan ter-commit ke repo dan tampil
+   ke semua pembeli setelah Pages rebuild (±1 menit).
+
+Token hanya tersimpan di browser HP penjual (localStorage) — jangan dibagikan;
+cabut token di GitHub bila HP hilang. Catatan: checkout dari Pages tetap lokal
+per browser (stok tidak terpotong terpusat); sinkron stok penuh hanya di mode
+backend `server.mjs`.
+
 ## Cara mengelola (tombol ⚙️ Admin)
 Edit profil toko (lokasi, jam, IG, TikTok, WA admin), tambah/edit/hapus baju lukis &
 kulot lengkap dengan field lukisan dan size chart. Data tersimpan di localStorage browser.

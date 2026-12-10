@@ -61,6 +61,9 @@
         <label class="full">1.5 Retur &amp; Penukaran Ukuran — "## Judul" untuk sub-judul, "- " untuk bullet <textarea id="setTentangRetur" rows="10" placeholder="## Penukaran size&#10;- Berlaku maks. 3 hari…"></textarea></label>
         <p class="hint full">1.4 Lokasi &amp; kanal resmi diubah lewat field Lokasi Pengiriman, Instagram, dan TikTok di atas.</p>
         <label class="full">Ganti Kata Sandi Admin (kosongkan jika tidak diganti) <input type="password" id="setKataSandi" autocomplete="new-password" placeholder="Kata sandi baru…" /></label>
+        <label class="full">Token GitHub untuk simpan dari HP (fine-grained: repo `butik-devan` saja, izin Contents Read+Write) <input type="password" id="setTokenGitHub" autocomplete="off" placeholder="github_pat_…" /></label>
+        <div class="full"><button class="btn btn-ghost btn-sm" id="btnCekGitHub" type="button">🔗 Tes Koneksi GitHub</button>
+        <span class="hint">Cara buat token: GitHub → Settings → Developer settings → Fine-grained tokens → Generate: Resource owner `paralegalvirtual`, Repository-only `butik-devan`, Permissions Contents = Read and write. Tempel token di sini, klik Simpan Pengaturan — selanjutnya tambah/edit produk dari HP langsung tersimpan ke GitHub & tampil ke pembeli (±1 menit).</span></div>
         <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
       </form>
 

@@ -204,10 +204,13 @@ function muat(kunci, cadangan){
 }
 function simpan(kunci, nilai){ try { localStorage.setItem(kunci, JSON.stringify(nilai)); } catch {} }
 
-/* ---------- Sinkron backend (server.mjs): produk & pengaturan satu sumber pusat ---------- */
+/* ---------- Sinkron data: backend server.mjs, atau GitHub Pages (products.json/settings.json) ---------- */
 const MODE_API = location.protocol.startsWith("http");
 let modeOnline = false;
+let modePublik = false; // data dimuat dari repo GitHub Pages (products.json/settings.json)
 let sesiAdminAktif = false; // true hanya di browser yang sedang login penjual (pratinjau dashboard)
+const KUNCI_TOKEN_GH = "butikDevanTokenGitHub";
+const tokenGh = () => { try { return localStorage.getItem(KUNCI_TOKEN_GH) || ""; } catch { return ""; } };
 async function apiJson(path, opts = {}){
   const r = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...opts });
   if (!r.ok) throw new Error("API " + r.status);
@@ -222,7 +225,61 @@ async function sinkronDariServer(){
     simpan(KUNCI_PENGATURAN, pengaturan);
     modeOnline = true;
     return true;
-  } catch { modeOnline = false; return false; }
+  } catch {
+    modeOnline = false;
+    try {
+      const [rProduk, rSettings] = await Promise.all([
+        fetch("products.json", { cache: "no-cache" }),
+        fetch("settings.json", { cache: "no-cache" }),
+      ]);
+      if (!rProduk.ok || !rSettings.ok) return false;
+      const daftarProduk = await rProduk.json(), serverPengaturan = await rSettings.json();
+      if (Array.isArray(daftarProduk) && daftarProduk.length) { produk = daftarProduk; simpan(KUNCI_PRODUK, produk); }
+      pengaturan = { ...PENGATURAN_AWAL, ...serverPengaturan };
+      simpan(KUNCI_PENGATURAN, pengaturan);
+      modePublik = true;
+      return true;
+    } catch { return false; }
+  }
+}
+
+/* ---------- GitHub Contents API: dashboard HP menyimpan products.json/settings.json langsung ke repo ---------- */
+function ghEncode(text){
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+function ghDecode(b64){
+  const bin = atob(String(b64).replace(/\n/g, ""));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+async function ghRequest(pathContents, opts = {}){
+  const r = await fetch(`https://api.github.com/repos/paralegalvirtual/butik-devan/contents/${pathContents}`, {
+    credentials: "omit",
+    headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${tokenGh()}`, "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+    ...opts,
+  });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  return r.json();
+}
+async function ghBacaJson(namaFile){
+  const isi = await ghRequest(`${namaFile}?ref=main`);
+  return { data: JSON.parse(ghDecode(isi.content)), sha: isi.sha };
+}
+async function ghTulisJson(namaFile, dataObj, pesan){
+  let sha;
+  try { sha = (await ghBacaJson(namaFile)).sha; } catch {}
+  const hasil = await ghRequest(namaFile, {
+    method: "PUT",
+    body: JSON.stringify({ message: pesan, branch: "main", sha, content: ghEncode(JSON.stringify(dataObj, null, 2) + "\n") }),
+  });
+  return hasil.content?.sha || sha;
+}
+async function simpanKeGitHub(namaFile, dataObj, pesan){
+  if (!tokenGh()) return false;
+  try { await ghTulisJson(namaFile, dataObj, pesan); return true; }
+  catch { return false; }
 }
 async function cekSesiPenjual(){
   if (!MODE_API) return;
@@ -276,6 +333,7 @@ function terapkanPengaturan(){
   isi("setTentangIntro", pengaturan.tentangIntro); isi("setTentangKonsep", pengaturan.tentangKonsep);
   isi("setTentangReal", pengaturan.tentangReal); isi("setTentangJadwal", pengaturan.tentangJadwal);
   isi("setTentangRetur", pengaturan.tentangRetur);
+  isi("setTokenGitHub", tokenGh());
 }
 const nomorWaPenjual = () => String(pengaturan.waPenjual || "").replace(/\D/g, "");
 function bukaWa(pesan){ window.open(`https://wa.me/${nomorWaPenjual()}?text=${encodeURIComponent(pesan)}`, "_blank", "noopener"); }
@@ -618,6 +676,8 @@ async function simpanProduk(e){
         : await apiJson("/api/produk", { method: "POST", body: JSON.stringify(lengkap) });
       if (Array.isArray(hasil.produk)) { produk = hasil.produk; simpan(KUNCI_PRODUK, produk); }
     } catch { gagalSinkron = true; }
+  } else if (tokenGh()) {
+    if (!await simpanKeGitHub("products.json", produk, idLama ? "Update produk via dashboard HP" : "Tambah produk via dashboard HP")) gagalSinkron = true;
   }
   isiFormProduk(null); renderProduk(); renderAdmin();
   if (gagalSinkron) toast("⚠️ GAGAL tersinkron ke server — sesi admin mungkin habis. Login ulang, lalu simpan lagi.");
@@ -662,6 +722,7 @@ document.addEventListener("click", (e) => {
       keranjang = keranjang.filter((i) => i.id !== p.id);
       simpan(KUNCI_PRODUK, produk); simpan(KUNCI_KERANJANG, keranjang);
       if (modeOnline) apiJson(`/api/produk/${encodeURIComponent(p.id)}`, { method: "DELETE" }).catch(() => toast("⚠️ Gagal sinkron hapus ke server (cek login admin)"));
+      else if (tokenGh()) simpanKeGitHub("products.json", produk, "Hapus produk via dashboard HP").then((ok) => { if (!ok) toast("⚠️ Gagal simpan hapus ke GitHub (cek token)"); });
       renderProduk(); renderKeranjang(); renderAdmin(); toast("🗑️ Koleksi dihapus");
     }
   }
@@ -726,6 +787,8 @@ $("#formPengaturan")?.addEventListener("submit", async (e) => {
   pengaturan.tentangReal = $("#setTentangReal").value;
   pengaturan.tentangJadwal = $("#setTentangJadwal").value;
   pengaturan.tentangRetur = $("#setTentangRetur").value;
+  const tokenInput = $("#setTokenGitHub");
+  if (tokenInput) { const t = tokenInput.value.trim(); if (t) { try { localStorage.setItem(KUNCI_TOKEN_GH, t); } catch {} } else { try { localStorage.removeItem(KUNCI_TOKEN_GH); } catch {} } }
   simpan(KUNCI_PENGATURAN, pengaturan); terapkanPengaturan();
   if (modeOnline) {
     try {
@@ -735,11 +798,22 @@ $("#formPengaturan")?.addEventListener("submit", async (e) => {
       toast("⚠️ GAGAL tersinkron ke server — sesi admin mungkin habis. Login ulang di dashboard, lalu klik Simpan lagi. Perubahan belum tampil ke pembeli.");
       return;
     }
+  } else if (tokenGh()) {
+    if (!await simpanKeGitHub("settings.json", pengaturan, "Update pengaturan via dashboard HP")) {
+      toast("⚠️ GAGAL tersimpan ke GitHub — cek token (repo butik-devan, izin Contents Read+Write). Perubahan belum tampil ke pembeli.");
+      return;
+    }
+    modePublik = true;
   }
   toast(modeOnline ? "✅ Profil & kontak butik disimpan & tersinkron ke semua pembeli" : "✅ Profil & kontak butik disimpan (lokal)");
 });
 $("#formProduk")?.addEventListener("submit", simpanProduk);
 $("#btnBatalEdit")?.addEventListener("click", () => isiFormProduk(null));
+$("#btnCekGitHub")?.addEventListener("click", async () => {
+  if (!tokenGh()) { toast("Isi Token GitHub dulu, lalu klik Simpan Pengaturan"); return; }
+  try { const r = await ghBacaJson("products.json"); toast(`✅ GitHub terhubung — ${r.data.length} produk terbaca dari repo`); }
+  catch { toast("⚠️ Tes gagal — cek token (repo butik-devan, izin Contents Read+Write)"); }
+});
 $("#btnResetData")?.addEventListener("click", async () => {
   if (!confirm("Kembalikan koleksi ke contoh baju lukis & kulot? Perubahan produk Anda akan dihapus.")) return;
   produk = structuredClone(PRODUK_CONTOH); keranjang = [];
@@ -747,6 +821,8 @@ $("#btnResetData")?.addEventListener("click", async () => {
   if (modeOnline) {
     try { const hasil = await apiJson("/api/produk/reset", { method: "POST", body: "{}" }); if (Array.isArray(hasil.produk)) { produk = hasil.produk; simpan(KUNCI_PRODUK, produk); } }
     catch { toast("⚠️ Reset lokal berhasil, gagal sinkron server (cek login admin)"); }
+  } else if (tokenGh()) {
+    if (!await simpanKeGitHub("products.json", produk, "Reset koleksi via dashboard HP")) toast("⚠️ Reset lokal berhasil, gagal simpan ke GitHub (cek token)");
   }
   isiFormProduk(null); renderProduk(); renderKeranjang(); renderAdmin();
   toast("↺ Koleksi contoh dipulihkan");
