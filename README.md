@@ -1,0 +1,90 @@
+# 🎨 Butik DEVAN — Baju Lukis & Kulot
+
+Butik online yang **khusus menjual baju lukis tangan dan kulot premium**.
+
+## Menjalankan versi backend (tersinkron) — disarankan
+Butuh **Node.js ≥ 22** (tanpa `npm install`, tanpa dependensi):
+
+```bash
+cd "C:\Users\Lenovo\Documents\Butik Online"
+node server.mjs            # http://localhost:5174  (HP satu Wi-Fi: http://<IP-laptop>:5174)
+```
+
+Satu server melayani toko (`/`), dashboard (`/admin.html`), dan API `/api/*`
+dengan database SQLite di `data/butik-devan.sqlite`. Produk/pengaturan yang
+diubah penjual di dashboard langsung tersinkron ke semua pembeli; stok berkurang
+otomatis saat checkout. Variabel lingkungan: `PORT`, `ADMIN_PASSWORD`
+(password awal `admin123` bila DB baru — ganti lewat dashboard), `DB_PATH`.
+
+Mode statis lama tetap bisa: buka `index.html` langsung / `python -m http.server 5174`
+(data hanya di browser masing-masing, tanpa sinkron).
+
+## Tampilan ala Marketplace (Shopee/Tokopedia)
+Header oranye gradien + kolom pencarian putih, header toko sederhana ala halaman
+toko Shopee (avatar, nama toko, tagline Inggris, lokasi, rating & jumlah produk,
+tombol Chat — **tanpa tombol +Ikuti**), langsung ke produk (tanpa hero/banner
+di atas), section
+**⚡ Flash Sale** dengan hitung mundur ke akhir hari dan bar progres “Terjual”, kartu
+produk gaya marketplace (badge diskon “-% OFF”, harga oranye, harga coret, rating ★,
+terjual, lokasi pengiriman 📍, badge “Butik ✓”), grid 5 kolom desktop / 3 tablet /
+2 HP, dan navigasi bawah aplikasi HP. Profil toko kini tampil di bawah katalog.
+
+## Tampilan HP & Tablet
+Mobile-first: katalog **2 kolom di HP** (≤640px), **3 kolom di tablet** (641–1024px),
+4 kolom di desktop; tombol sentuh ≥42px; **navigasi bawah** (Beranda, Koleksi, Tentang,
+Keranjang+badge, Chat Admin) tampil di HP/tablet ≤900px dengan dukungan safe-area;
+modal detail 1 kolom di tablet/HP agar size chart mudah dibaca; chip kategori bisa
+digeser horizontal di HP. Dilengkapi bar promo (gratis ongkir/cut-off), statistik hero,
+kartu kategori Baju Lukis/Kulot, peringatan stok menipis, dan bagian “Cara Belanja”.
+
+## Spesialisasi toko
+
+- **Baju Lukis** — atasan/tunik/kemeja yang motifnya *dilukis tangan* dengan cat tekstil
+  (bukan sablon/print massal). Tiap potong unik; motif diproduksi terbatas, termasuk
+  Signature DEVAN 1 pcs. Foto real picture = potong yang sama dengan yang dikirim.
+- **Kulot** — celana kulot wide-leg premium (linen, scuba, twill, plisket) berpinggang
+  tinggi, nyaman dan anggun, pasangan ideal untuk baju lukis.
+
+Kategori filter hanya dua: **Baju Lukis** dan **Kulot** (+ Promo).
+
+## Deskripsi Profil Toko (halaman utama, bagian “Tentang Kami”)
+1.1 Konsep kurasi baju lukis & kulot · 1.2 Real picture (potong asli; goresan handmade
+dapat berbeda halus) · 1.3 Jam admin Senin–Sabtu 08.00–20.00, cut-off 15.00, kirim
+Senin–Sabtu · 1.4 Lokasi pengiriman (default Gresik, Jawa Timur) + IG/TikTok resmi ·
+1.5 Retur/tukar size (maks. 3 hari; cacat wajib video unboxing tanpa jeda; khusus baju
+lukis mengikuti ketersediaan potong unik).
+
+## Deskripsi Produk (klik produk)
+Bahan, **lukisan tangan & motif** (khusus baju lukis), cutting/fit, warna & ukuran
+(bisa dipilih pembeli), **tabel size chart cm** (LD/PB/PL untuk baju; LP/panjang untuk
+kulot), info model, dan perawatan — termasuk perawatan khusus lukisan (cuci terbalik
+dengan tangan, jangan sikat area lukisan, setrika dari balik).
+
+**Mengubah Deskripsi Tentang Kami:** buka **⚙️ Admin → Pengaturan Profil Toko** →
+isi kolom *Intro Tentang Kami*, *1.1 Konsep & Kurasi*, *1.2 Real Picture*,
+*1.3 Jadwal Pengiriman*, dan *1.5 Retur & Penukaran Ukuran*, lalu **Simpan Pengaturan**.
+(1.4 Lokasi/IG/TikTok lewat field Lokasi, Instagram, TikTok di form yang sama.
+Trik penulisan: awali baris dengan `- ` untuk bullet, `## ` untuk sub-judul,
+`**teks**` untuk tebal.) Tanpa Admin, teks tersebut ada di `index.html`
+bagian `<section class="profil" id="tentang">` — tetapi lewat Admin jauh lebih mudah.
+
+## Halaman Penjual Terpisah (`admin.html`) — dengan kata sandi
+Toko (`index.html`) khusus pembeli dan **tanpa tombol Admin**. Dashboard penjual
+berada di halaman terpisah **`admin.html`** (tanpa tautan dari halaman toko —
+penjual membuka URL-nya langsung), terkunci kata sandi:
+
+- Password awal: **`admin123`** — ganti segera lewat field *Ganti Kata Sandi Admin*
+  di form Pengaturan (minimal 6 karakter). Sesi login berlaku sampai tombol *Keluar*
+  atau tab ditutup.
+- Dashboard berisi statistik (total koleksi, stok menipis, total terjual, nilai stok),
+  Pengaturan Profil Toko + teks Tentang Kami, dan kelola produk baju lukis/kulot.
+- Catatan keamanan: ini proteksi pemisahan tampilan pada situs statis (hash demo di
+  localStorage perangkat penjual). Untuk toko online sungguhan tetap perlu backend
+  agar data penjual & pembeli tersinkron dan akun benar-benar aman di server.
+
+## Cara mengelola (tombol ⚙️ Admin)
+Edit profil toko (lokasi, jam, IG, TikTok, WA admin), tambah/edit/hapus baju lukis &
+kulot lengkap dengan field lukisan dan size chart. Data tersimpan di localStorage browser.
+
+## File
+`index.html` (halaman + profil + admin) · `style.css` · `app.js` (data 8 baju lukis + 4 kulot, keranjang size/warna, checkout WhatsApp).

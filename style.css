@@ -1,0 +1,483 @@
+:root{
+  --primary:#a21caf; --primary-dark:#86198f; --wa:#25d366; --wa-dark:#1da851;
+  --ink:#1f2430; --muted:#6b7280; --line:#e5e7eb; --bg:#f7f7f8; --card:#fff;
+  --danger:#dc2626; --radius:14px;
+  --shadow:0 10px 30px rgba(16,24,40,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+.muted{color:var(--muted);font-weight:400;font-size:.9em}
+.hint{color:var(--muted);font-size:.85rem;margin:.35rem 0}
+.center{text-align:center}
+
+/* Header */
+.topbar{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(16,24,40,.05)}
+.topbar-inner{display:flex;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.search-mobile{display:none;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:max-content}
+.brand-icon{font-size:1.7rem}
+.brand strong{display:block;font-size:1.15rem;line-height:1.1}
+.brand small{color:var(--muted)}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#f1f2f4;border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.search input{flex:1;border:0;background:transparent;outline:none;min-width:0}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.badge{background:#fff;color:var(--primary);border-radius:999px;padding:1px 8px;font-size:.8rem;font-weight:800}
+
+/* Buttons */
+.btn{border:1px solid transparent;border-radius:10px;padding:10px 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:var(--ink)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-cart{background:#fdf4ff;color:var(--primary)}
+.btn-cart:hover{background:#f5d0fe}
+.btn-ghost{border-color:var(--line);background:#fff}
+.btn-outline-light{border-color:rgba(255,255,255,.7);background:transparent;color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-dark)}
+.btn-danger{background:#fee2e2;color:var(--danger)}
+.btn-block{width:100%;margin-top:8px}
+.icon-btn{border:0;background:#f1f2f4;border-radius:999px;width:36px;height:36px;font-size:1rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.icon-btn:hover{background:#e5e7eb}
+
+/* Hero */
+.hero{margin:20px 0;background:linear-gradient(120deg,#a21caf,#a21caf 45%,#ec4899);color:#fff;border-radius:22px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+.hero-eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.9;margin:0 0 8px}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.5rem);margin:0 0 10px;line-height:1.15}
+.hero p{max-width:560px;opacity:.95}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 12px}
+.hero-cta .btn-primary{background:#fff;color:var(--primary)}
+.hero-points{list-style:none;display:flex;gap:16px;flex-wrap:wrap;padding:0;margin:0;font-size:.92rem}
+.hero-card{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:22px;text-align:center;min-width:170px;backdrop-filter:blur(4px)}
+.hero-emoji{font-size:3.4rem}
+.hero-price small{display:block;opacity:.85}
+.hero-price strong{font-size:1.4rem}
+
+/* Toolbar */
+.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 8px;font-weight:650;font-size:.85rem;line-height:1.2}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.sort{display:flex;align-items:center;gap:3px;font-weight:650;color:var(--muted);font-size:.85rem}
+.sort select{padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;line-height:1.2}
+.result-info{color:var(--muted);margin:10px 2px;font-size:.85rem}
+
+/* Product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-media{position:relative;height:180px;display:flex;align-items:center;justify-content:center;font-size:4.2rem;cursor:pointer;background:linear-gradient(135deg,#ffe8d6,#e7f5ff)}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--danger);color:#fff;font-size:.75rem;font-weight:800;padding:4px 9px;border-radius:999px}
+.card-badge.baru{background:#1971c2}.card-badge.best{background:#ec4899}
+.card-disc{position:absolute;top:10px;right:10px;z-index:2;background:#fff;color:var(--danger);font-weight:800;font-size:.78rem;padding:4px 8px;border-radius:999px}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-kat{color:var(--primary);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin:0}
+.card h3{margin:0;font-size:1.02rem;cursor:pointer}
+.card h3:hover{color:var(--primary)}
+.card-desc{color:var(--muted);font-size:.9rem;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0}
+.price strong{font-size:1.15rem;color:var(--primary)}
+.price s{color:var(--muted);font-size:.88rem}
+.rating{color:#f59f00;font-size:.88rem;margin:0}
+.card-meta{color:var(--muted);font-size:.82rem;margin:0}
+.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:8px}
+.card-actions .btn{flex:1;padding:9px 8px;font-size:.92rem}
+.btn-add{background:var(--primary);color:#fff}
+.btn-add:hover{background:var(--primary-dark)}
+.btn-add:disabled{background:#cbd5e1;cursor:not-allowed}
+.stok-habis{color:var(--danger);font-weight:700;font-size:.85rem}
+
+/* Empty */
+.empty{text-align:center;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:44px 16px;margin:16px 0}
+.empty-icon{font-size:2.6rem}
+
+/* Keunggulan */
+.keunggulan{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0 36px}
+.keunggulan article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.keunggulan span{font-size:1.8rem}
+.keunggulan h3{margin:8px 0 4px}
+.keunggulan p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* Footer */
+.footer{background:#161b24;color:#d6dae1;margin-top:10px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px;padding-top:30px;padding-bottom:18px}
+.footer h4{color:#fff;margin:0 0 8px}
+.footer p{color:#aeb6c2;font-size:.92rem}
+.linklike{background:none;border:0;color:#ffb37a;padding:2px 0;text-align:left}
+.linklike:hover{text-decoration:underline}
+.footer a.linklike{text-decoration:none}
+.footer a.linklike:hover{text-decoration:underline}
+
+/* Tombol kembali ke dashboard — hanya tampil bila sesi penjual aktif (app.js) */
+.btn-ke-dashboard{position:fixed;left:14px;bottom:18px;z-index:56;border:0;cursor:pointer;
+  background:linear-gradient(90deg,#6b21a8,#a21caf,#db2777);color:#fff;font-weight:800;font-size:.85rem;
+  padding:10px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(162,28,175,.4)}
+.btn-ke-dashboard[hidden]{display:none}
+@media (max-width:900px){.btn-ke-dashboard{bottom:calc(74px + env(safe-area-inset-bottom,0px))}}
+.copyright{border-top:1px solid #2a3140;padding-top:14px;padding-bottom:18px;font-size:.88rem;color:#8b94a5}
+
+/* Drawer */
+.overlay{position:fixed;inset:0;background:rgba(15,18,25,.5);z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,100vw);background:#fff;z-index:70;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:1.2rem}
+.drawer-body{flex:1;overflow:auto;padding:12px 16px}
+.cart-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-thumb{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffe8d6,#e7f5ff);display:flex;align-items:center;justify-content:center;font-size:1.7rem;overflow:hidden;position:relative}
+.cart-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cart-item h4{margin:0 0 2px;font-size:.95rem}
+.cart-item .muted{margin:0}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.stepper button{width:32px;height:32px;border:0;background:#f8f9fa;font-size:1.05rem}
+.stepper input{width:44px;text-align:center;border:0;outline:none}
+.cart-right{text-align:right}
+.cart-right strong{color:var(--primary)}
+.hapus{background:none;border:0;color:var(--danger);font-size:.85rem;padding:4px 0}
+.drawer-foot{border-top:1px solid var(--line);padding:16px}
+.row{display:flex;justify-content:space-between;margin:4px 0}
+.row.total{font-size:1.1rem;border-top:1px dashed var(--line);padding-top:10px;margin-top:8px}
+.row.total strong{color:var(--primary)}
+.cart-empty{text-align:center;color:var(--muted);padding:36px 10px}
+.cart-empty .big{font-size:3rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(15,18,25,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 12px}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:18px;max-width:540px;width:100%;padding:24px;position:relative;box-shadow:var(--shadow);margin:auto}
+.modal-close{position:absolute;top:12px;right:12px;z-index:3}
+.modal-box h2{margin:0 24px 12px 0}
+.modal-box form label{display:block;font-weight:650;margin:12px 0}
+.modal-box form input,.modal-box form select,.modal-box form textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.modal-box form input:focus,.modal-box form select:focus,.modal-box form textarea:focus{outline:2px solid #ffd8a8;border-color:var(--primary)}
+.modal-detail{max-width:880px;display:grid;grid-template-columns:1fr 1.15fr;gap:22px;padding:0;overflow:hidden}
+.modal-detail .detail-info{max-height:82dvh;overflow:auto}
+@media (max-width:760px){.modal-detail .detail-info{max-height:none;overflow:visible}}
+.detail-media{min-height:300px;display:flex;align-items:center;justify-content:center;font-size:7rem;background:linear-gradient(135deg,#ffe8d6,#e7f5ff);position:relative}
+.detail-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detail-info{padding:24px 24px 24px 0}
+.detail-kat{color:var(--primary);font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.05em;margin:0}
+.qty-row{display:flex;align-items:center;gap:12px;margin:16px 0;flex-wrap:wrap}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.modal-actions .btn{flex:1}
+.ringkasan{background:#fdf4ff;border:1px solid #f5d0fe;border-radius:12px;padding:12px 14px;margin-bottom:6px}
+.ringkasan .row{font-size:.94rem}
+.sukses{text-align:center}
+.sukses-icon{font-size:3rem}
+.modal-admin{max-width:760px}
+.grid-form{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.grid-form .full{grid-column:1/-1}
+.admin-item{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.admin-item .grow{flex:1;min-width:0}
+.admin-thumb{font-size:1.6rem;width:44px;height:44px;border-radius:10px;background:#fdf4ff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;position:relative}
+.admin-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn-sm{padding:7px 12px;font-size:.88rem}
+
+/* Toast + FAB */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100;background:#161b24;color:#fff;padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.fab-wa{position:fixed;right:18px;bottom:18px;z-index:50;width:56px;height:56px;border-radius:999px;border:0;background:var(--wa);font-size:1.5rem;box-shadow:var(--shadow)}
+.fab-wa:hover{background:var(--wa-dark)}
+
+@media (max-width:760px){
+  .topbar-inner .search{display:none}
+  .search-mobile{display:block}
+  .brand small{display:none}
+  .hero{flex-direction:column;align-items:flex-start;padding:24px}
+  .hero-card{align-self:stretch}
+  .modal-detail{grid-template-columns:1fr}
+  .detail-media{min-height:220px}
+  .detail-info{padding:0 22px 22px}
+  .grid-form{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  #btnAdmin span{display:none}
+}
+
+/* Profil toko (Deskripsi Profil Toko 1.1-1.5) */
+.profil{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;margin:4px 0 22px;box-shadow:0 4px 18px rgba(16,24,40,.05)}
+.profil-head h2{margin:4px 0 8px;font-size:1.55rem}
+.profil-head p{margin:0}
+.profil-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.profil-card{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:#fffdfb}
+.profil-card h3{margin:0 0 10px;font-size:1.05rem}
+.profil-card h3 span{margin-right:4px}
+.profil-card h4{margin:10px 0 6px;font-size:.98rem}
+.profil-card p{margin:0 0 8px;color:#394150;font-size:.95rem;line-height:1.55}
+.profil-card ul{margin:0 0 8px;padding-left:20px;color:#394150;font-size:.95rem;line-height:1.6}
+.profil-card a{color:var(--primary);font-weight:700}
+.profil-card-wide{grid-column:1/-1}
+.profil-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.profil-grid,.profil-two{grid-template-columns:1fr}.profil-card-wide{grid-column:auto}}
+
+/* Deskripsi produk teknis (modal detail) */
+.teknis{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;background:#fffdfb;font-size:.92rem}
+.teknis h4{margin:0 0 8px;font-size:.95rem}
+.teknis dl{display:grid;grid-template-columns:110px 1fr;gap:5px 12px;margin:0}
+.teknis dt{font-weight:750;color:var(--muted)}
+.teknis dd{margin:0;line-height:1.5}
+.teknis table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
+.teknis th,.teknis td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.teknis th{background:#fdf4ff}
+.teknis .hint{margin:8px 0 0}
+.pilih-size{display:block;font-weight:650;margin:10px 0}
+.pilih-size select{width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ukuran-line{color:var(--muted);font-size:.85rem;margin:0}
+
+/* ===== HP & Tablet: announcement, hero eye-catching, kartu kategori, langkah, nav bawah ===== */
+.announce{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 10px;align-items:center;
+  background:linear-gradient(90deg,#4a044e,#86198f,#a21caf);color:#fff;font-size:.82rem;font-weight:700;
+  padding:8px 12px;text-align:center}
+.announce-dot{opacity:.6}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:999px;background:rgba(255,255,255,.14);pointer-events:none}
+.hero::before{width:260px;height:260px;right:-70px;top:-110px}
+.hero::after{width:150px;height:150px;right:110px;bottom:-80px;background:rgba(255,255,255,.10)}
+.hero>*{position:relative;z-index:1}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;max-width:560px}
+.hero-stats div{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 8px;text-align:center;backdrop-filter:blur(3px)}
+.hero-stats strong{display:block;font-size:1.02rem}
+.hero-stats small{opacity:.88;font-size:.74rem;line-height:1.25;display:block}
+
+.kat-unggulan{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:4px 0 20px}
+.kat-card{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);border-radius:18px;
+  padding:16px;background:#fff;box-shadow:0 4px 14px rgba(16,24,40,.05);transition:transform .15s,box-shadow .15s;width:100%}
+.kat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.kat-card:active{transform:scale(.99)}
+.kat-lukis{background:linear-gradient(120deg,#fdf4ff,#ffe8f1)}
+.kat-kulot{background:linear-gradient(120deg,#e7f5ff,#e6fcf5)}
+.kat-emoji{font-size:2.2rem;flex:none;background:#fff;border-radius:14px;width:58px;height:58px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(16,24,40,.08)}
+.kat-teks{flex:1;min-width:0}
+.kat-teks strong{display:block;font-size:1.05rem}
+.kat-teks small{color:var(--muted);line-height:1.4}
+.kat-jumlah{flex:none;background:var(--ink);color:#fff;font-weight:800;font-size:.8rem;border-radius:999px;padding:6px 11px}
+.kat-lukis .kat-jumlah{background:var(--primary)}
+.kat-kulot .kat-jumlah{background:#1971c2}
+
+.section-head{margin:22px 0 4px}
+.section-head h2{margin:0 0 4px;font-size:1.45rem}
+.section-head p{margin:0;color:var(--muted)}
+
+.langkah{margin-bottom:36px}
+.langkah-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:14px 0 0;padding:0}
+.langkah-grid li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative}
+.langkah-no{position:absolute;top:-12px;left:14px;background:var(--primary);color:#fff;font-weight:900;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(162,28,175,.4)}
+.langkah-grid h3{margin:6px 0 6px;font-size:1rem}
+.langkah-grid p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.55}
+
+.stok-menipis{color:var(--danger);font-weight:800;font-size:.85rem;margin:0}
+
+.mobile-nav{display:none}
+
+/* --- Tablet (641–1024px): 3 kolom, modal 1 kolom, topbar ringkas --- */
+@media (min-width:641px) and (max-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .wrap{padding:0 20px}
+}
+@media (max-width:1024px){
+  .brand small{display:none}
+  .fab-wa{display:none}
+  .modal-detail{grid-template-columns:1fr}
+  .detail-media{min-height:250px}
+  .detail-info{padding:0 22px 22px;max-height:none;overflow:visible}
+}
+/* --- HP & Tablet kecil (≤900px): navigasi bawah selalu tampil --- */
+@media (max-width:900px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(16,24,40,.10);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(8px)}
+  .mobile-nav a,.mobile-nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+    background:none;border:0;color:var(--ink);text-decoration:none;font-size:1.15rem;padding:5px 2px;border-radius:10px;min-height:48px;justify-content:center}
+  .mobile-nav span{font-size:.68rem;font-weight:700}
+  .mobile-nav .badge-mob{position:absolute;top:0;right:calc(50% - 22px);background:var(--danger);color:#fff;
+    border-radius:999px;font-size:.68rem;font-weight:900;min-width:19px;height:19px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .mobile-nav .badge-mob[hidden]{display:none}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .drawer{height:100dvh}
+}
+/* --- HP (≤640px): katalog 2 kolom ala aplikasi belanja, chip bisa digeser --- */
+@media (max-width:640px){
+  .announce{font-size:.72rem;gap:4px 6px}
+  .announce-dot{display:none}
+  .topbar-actions .btn-cart{padding:9px 11px}
+  .admin-label{display:none}
+  .hero{padding:22px 18px;margin:14px 0;border-radius:18px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .kat-unggulan{grid-template-columns:1fr;gap:10px}
+  .kat-card{padding:13px}
+  .kat-emoji{width:48px;height:48px;font-size:1.8rem}
+  .toolbar{flex-direction:column;align-items:stretch;gap:6px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;min-height:28px}
+  .sort{justify-content:flex-end;gap:6px}
+  .sort select{min-height:28px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card-media{height:128px;font-size:2.9rem}
+  .card-body{padding:10px}
+  .card h3{font-size:.92rem;line-height:1.3}
+  .card-desc{font-size:.82rem}
+  .rating{font-size:.8rem}
+  .price strong{font-size:1rem}
+  .card-actions{flex-direction:column;gap:6px}
+  .card-actions .btn{min-height:42px;font-size:.88rem}
+  .card-actions .btn-cart{display:none}
+  .profil{padding:18px 14px}
+  .section-head h2{font-size:1.25rem}
+  .drawer{width:100vw}
+  .stepper button{width:38px;height:38px}
+  .btn{min-height:44px}
+  .icon-btn{min-width:40px;min-height:40px}
+  .modal{padding:12px 8px}
+  .langkah-grid{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .card-media{height:108px}
+  .card-desc{display:none}
+  .kat-jumlah{font-size:.72rem;padding:5px 8px}
+}
+
+/* ===== Tema Marketplace (ala Shopee/Tokopedia) ===== */
+:root{--primary:#a21caf;--primary-dark:#86198f}
+.announce{background:#8f1d05;font-size:.74rem;padding:6px 10px}
+.topbar{background:linear-gradient(90deg,#6b21a8,#a21caf 55%,#db2777);border-bottom:0;box-shadow:0 2px 10px rgba(162,28,175,.35);color:#fff}
+.brand,.brand strong{color:#fff}
+.brand small{color:rgba(255,255,255,.85)}
+.brand-icon{background:#fff;border-radius:999px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;flex:none}
+.topbar .search{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.topbar .btn-ghost{background:transparent;border-color:rgba(255,255,255,.65);color:#fff}
+.topbar .btn-ghost:hover{background:rgba(255,255,255,.18)}
+.topbar .btn-cart{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.topbar .btn-cart:hover{background:rgba(255,255,255,.35)}
+.topbar .badge{background:#fff}
+.hero{background:linear-gradient(118deg,#6b21a8,#a21caf 52%,#ec4899);border-radius:10px;box-shadow:0 8px 22px rgba(162,28,175,.35)}
+.hero-dots{display:flex;gap:6px;margin-top:14px}
+.hero-dots span{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.5)}
+.hero-dots span.on{width:22px;background:#fff}
+
+.cat-icons{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;margin:12px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-icons::-webkit-scrollbar{display:none}
+.cat-icon{flex:1 0 96px;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;text-decoration:none;color:var(--ink);padding:6px 2px;border-radius:12px;cursor:pointer}
+.cat-icon:hover{background:#fff}
+.cat-circle{width:58px;height:58px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;box-shadow:0 4px 10px rgba(16,24,40,.15)}
+.c-lukis{background:linear-gradient(135deg,#c026d3,#a21caf)}
+.c-kulot{background:linear-gradient(135deg,#1971c2,#12b886)}
+.c-promo{background:linear-gradient(135deg,#be185d,#ec4899)}
+.c-semua{background:linear-gradient(135deg,#7048e8,#1971c2)}
+.c-tentang{background:linear-gradient(135deg,#0ca678,#94d82d)}
+.c-cara{background:linear-gradient(135deg,#a21caf,#ec4899)}
+.cat-label{font-weight:750;font-size:.85rem;text-align:center;line-height:1.25}
+.cat-label small{display:block;color:var(--muted);font-weight:500;font-size:.72rem;margin-top:1px}
+
+.flash{background:#fff;border:1px solid #f5d0fe;border-radius:10px;padding:14px 14px 10px;margin:6px 0 18px;box-shadow:0 4px 16px rgba(162,28,175,.08)}
+.flash-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flash-head h2{margin:0;font-size:1.02rem;color:#dd1f26;letter-spacing:.01em}
+.flash-timer{font-weight:700;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:4px}
+.cd-box{background:#21252d;color:#fff;border-radius:5px;padding:2px 6px;font-variant-numeric:tabular-nums;font-weight:800}
+.flash-all{margin-left:0;background:none;border:0;color:var(--primary);font-weight:800;padding:2px 2px;font-size:.85rem}
+@media (max-width:640px){
+  .flash-head{gap:6px;flex-wrap:nowrap}
+  .flash-head h2{white-space:nowrap}
+  .flash-timer{font-size:0;gap:3px}
+  .cd-box{font-size:.78rem;padding:2px 4px}
+  .flash-all{font-size:.85rem;white-space:nowrap}
+}
+.flash-row{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.flash-row::-webkit-scrollbar{display:none}
+.flash-card{scroll-snap-align:start;flex:0 0 164px;width:164px;border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}
+.flash-card:hover{box-shadow:0 6px 16px rgba(16,24,40,.12)}
+.flash-media{position:relative;height:132px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#fdf4ff,#ffe3ec)}
+.flash-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flash-disc{position:absolute;top:0;left:0;z-index:2;background:#dd1f26;color:#fff;font-weight:900;font-size:.72rem;padding:3px 7px;border-radius:0 0 8px 0;line-height:1.15;text-align:center}
+.flash-disc small{display:block;font-size:.55rem;font-weight:800}
+.flash-body{padding:8px 9px 10px}
+.flash-nama{font-size:.82rem;font-weight:650;line-height:1.3;height:2.15em;overflow:hidden;margin:0 0 4px}
+.flash-harga{color:var(--primary);font-weight:900;font-size:1rem;margin:0}
+.flash-harga s{color:#b7bdc7;font-weight:500;font-size:.72rem;margin-left:4px}
+.flash-bar{position:relative;height:17px;background:#ffd9c9;border-radius:999px;margin-top:7px;overflow:hidden}
+.flash-bar-fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f87171,#dc2626);border-radius:999px}
+.flash-bar span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;color:#fff;font-size:.62rem;font-weight:900;letter-spacing:.03em;text-transform:uppercase}
+
+/* Kartu produk gaya marketplace */
+.card{border-radius:8px;border-color:#ededed;box-shadow:0 1px 4px rgba(16,24,40,.06)}
+.card:hover{transform:none;box-shadow:0 6px 18px rgba(16,24,40,.13);border-color:#f5d0fe}
+.card-media{height:190px}
+.card-disc{top:0;right:auto;left:0;background:#dd1f26;color:#fff;border-radius:0 0 8px 0;padding:4px 8px;font-size:.8rem;line-height:1.1;text-align:center}
+.card-badge{left:auto;right:8px;top:8px}
+.price strong{color:var(--primary)}
+.card-lokasi{color:#8a929e;font-size:.78rem;margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mall-badge{background:#a21caf;color:#fff;font-size:.62rem;font-weight:900;padding:2px 6px;border-radius:3px;letter-spacing:.04em}
+.btn-add{background:var(--primary)}
+.btn-add:hover{background:var(--primary-dark)}
+.mobile-nav a:first-child,.mobile-nav button{color:#6d7582}
+.mobile-nav a:active,.mobile-nav button:active{color:var(--primary)}
+@media (min-width:769px) and (max-width:1200px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:1025px){.grid{grid-template-columns:repeat(5,1fr)}.card-media{height:168px}}
+@media (max-width:640px){
+  .flash-card{flex-basis:146px;width:146px}
+  .flash-media{height:116px}
+  .cat-icon{flex-basis:82px}
+  .cat-circle{width:50px;height:50px;font-size:1.45rem}
+  .card-media{height:132px}
+}
+
+/* Dashboard penjual terpisah (admin.html) */
+.admin-box{max-width:860px;margin:22px auto}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.admin-actions .btn{flex:1}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.stat-card{background:#fdf4ff;border:1px solid #f5d0fe;border-radius:12px;padding:12px;text-align:center}
+.stat-card strong{display:block;font-size:1.25rem;color:var(--primary)}
+.stat-card span{color:var(--muted);font-size:.78rem;font-weight:650}
+@media (max-width:640px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-box{margin:10px auto}}
+
+/* Header toko sederhana ala halaman toko Shopee (pembeli) */
+.shop-head{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #f0e7e1;border-radius:10px;
+  padding:14px 16px;margin:14px 0;box-shadow:0 2px 8px rgba(16,24,40,.05)}
+.shop-avatar{flex:none;width:62px;height:62px;border-radius:999px;display:flex;align-items:center;justify-content:center;
+  font-size:1.9rem;background:linear-gradient(135deg,#6b21a8,#ec4899);box-shadow:inset 0 0 0 3px #fff,0 3px 8px rgba(162,28,175,.35)}
+.shop-info{flex:1;min-width:0}
+.shop-info h1{margin:0;font-size:1.18rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shop-tagline{margin:2px 0 0;color:#555f6d;font-size:.88rem;line-height:1.35}
+.shop-tagline span{display:block}
+.shop-meta{margin:3px 0 0;color:#8a929e;font-size:.82rem}
+.btn-chat-shop{flex:none;background:#fff;border:1.5px solid var(--primary);color:var(--primary);border-radius:6px;padding:6px 12px;font-weight:800;font-size:.82rem;line-height:1.2}
+.btn-chat-shop:hover{background:#fff3ee}
+
+/* Header ramping ala aplikasi: pencarian satu baris + keranjang ikon saja */
+.topbar-inner .search{display:flex}
+.search-mobile{display:none !important}
+.topbar-actions .btn-cart{position:relative;padding:9px 12px;font-size:1.2rem;line-height:1;border-radius:999px}
+#badgeKeranjang{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;display:flex;align-items:center;justify-content:center;font-size:.68rem;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+/* Pencarian lebih pendek & ramping khusus HP */
+@media (max-width:640px){
+  .topbar-inner{gap:8px;padding-top:8px;padding-bottom:8px}
+  .topbar-inner .search{flex:0 1 260px;max-width:260px;padding:7px 11px}
+  .topbar-inner .search input{font-size:.9rem}
+  .topbar-actions{margin-left:auto}
+  .topbar-actions .btn-cart{padding:7px 10px;font-size:1.05rem}
+}
+
+/* Font HP diperkecil agar muat di semua ukuran layar HP (termasuk 320px) */
+@media (max-width:640px){
+  html{font-size:15px}
+  .topbar-inner .search{flex-basis:240px;max-width:240px}
+  .topbar-inner .search input{font-size:.85rem}
+}
+@media (max-width:400px){
+  html{font-size:14px}
+  .topbar-inner .search{flex-basis:200px;max-width:200px;padding:6px 10px}
+  .topbar-inner .search input{font-size:.82rem}
+}
+@media (max-width:640px){
+  .shop-head{padding:11px 12px;gap:10px;margin:10px 0}
+  .shop-avatar{width:50px;height:50px;font-size:1.5rem}
+  .shop-info h1{font-size:1.02rem}
+  .shop-tagline{font-size:.8rem}
+  .shop-meta{font-size:.74rem}
+  .btn-chat-shop{padding:5px 10px;font-size:.78rem}
+}

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Butik DEVAN — specializing in exclusive hand-painted clothing and premium culottes. Real pictures of every piece, unique artwork, not mass-produced. Size exchange available." />
+  <title>Butik DEVAN</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <label class="search">
+        <span aria-hidden="true">🔎</span>
+        <input id="inputCari" type="search" placeholder="Cari baju lukis, kulot…" autocomplete="off" aria-label="Cari produk" />
+      </label>
+      <div class="topbar-actions">
+        <button class="btn btn-cart btn-cart-icon" id="btnKeranjang" type="button" aria-label="Buka keranjang belanja">🛒<span class="badge" id="badgeKeranjang">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="shop-head" aria-label="Profil singkat toko">
+      <div class="shop-avatar" aria-hidden="true">🎨</div>
+      <div class="shop-info">
+        <h1><span id="namaTokoShop">Butik DEVAN</span></h1>
+        <p class="shop-tagline"><span>Hand-painted clothing</span><span>Premium culottes</span></p>
+        <p class="shop-meta">📍 <span id="shopLokasi">Gresik, Jawa Timur</span> · ⭐ <span id="shopRating">4,9</span></p>
+      </div>
+      <button class="btn btn-chat-shop" id="btnChatShop" type="button">💬 Chat</button>
+    </section>
+
+    <section class="flash" id="flashSale" aria-label="Flash Sale">
+      <div class="flash-head">
+        <h2>⚡ Flash Sale</h2>
+        <span class="flash-timer" aria-label="Waktu tersisa flash sale">Berakhir dalam
+          <span class="cd-box" id="cdJam">00</span>:<span class="cd-box" id="cdMenit">00</span>:<span class="cd-box" id="cdDetik">00</span>
+        </span>
+        <button type="button" class="flash-all" data-kat="__promo">Lihat Semua Promo →</button>
+      </div>
+      <div class="flash-row" id="flashRow"></div>
+    </section>
+
+    <section class="toolbar" id="katalog" aria-label="Filter produk">
+      <div class="chips" id="chipsKategori" role="tablist" aria-label="Kategori"></div>
+      <label class="sort">
+        Urutkan
+        <select id="selectUrut" aria-label="Urutkan produk">
+          <option value="terlaris">Paling Laris</option>
+          <option value="termurah">Harga: Termurah</option>
+          <option value="termahal">Harga: Termahal</option>
+          <option value="rating">Rating Tertinggi</option>
+          <option value="nama">Nama A–Z</option>
+        </select>
+      </label>
+    </section>
+
+    <p class="result-info" id="infoHasil" aria-live="polite"></p>
+    <section class="grid" id="gridProduk" aria-label="Daftar produk"></section>
+    <div class="empty" id="kosong" hidden>
+      <div class="empty-icon">🔍</div>
+      <h2>Koleksi tidak ditemukan</h2>
+      <p>Coba kata kunci lain atau pilih kategori “Semua”.</p>
+      <button class="btn btn-primary" id="btnResetFilter" type="button">Tampilkan Semua Koleksi</button>
+    </div>
+
+    <section class="keunggulan" aria-label="Keunggulan toko">
+      <article><span>🎨</span><h3>Lukis Tangan Asli</h3><p>Bukan sablon/print massal — motif dilukis tangan dengan cat tekstil khusus, satu per satu.</p></article>
+      <article><span>✋</span><h3>Tiap Potong Unik</h3><p>Foto real picture menampilkan potong yang sama. Goresan berbeda halus = ciri handmade.</p></article>
+      <article><span>📏</span><h3>Size Chart Jelas</h3><p>Bahan, size chart (cm), dan info model di tiap baju lukis &amp; kulot. Bisa tukar size*.</p></article>
+      <article><span>🚚</span><h3>Kirim Senin–Sabtu</h3><p>Order &amp; bayar sebelum 15.00 WIB dikirim di hari yang sama (baju lukis PO mengikuti estimasi chat).</p></article>
+    </section>
+
+    <!-- 1. DESKRIPSI PROFIL TOKO -->
+    <section class="profil" id="tentang" aria-label="Tentang Butik DEVAN">
+      <div class="profil-head">
+        <p class="detail-kat">Tentang Kami</p>
+        <h2>Deskripsi Profil <span id="profilNama">Butik DEVAN</span></h2>
+        <p class="muted" id="tentangIntro">Butik online yang <strong>khusus menjual baju lukis dan kulot</strong>. Kami ingin Anda yakin berbelanja tanpa harus mencoba/mepegang bajunya secara langsung — karena itu konsep, keaslian foto, jadwal, dan kebijakan kami tuliskan secara transparan di bawah ini.</p>
+      </div>
+      <div class="profil-grid">
+        <article class="profil-card">
+          <h3><span>🎨</span> 1.1 Konsep &amp; Ciri Khas Kurasi — Baju Lukis &amp; Kulot</h3>
+          <div id="tentangKonsep"></div>
+        </article>
+
+        <article class="profil-card">
+          <h3><span>📸</span> 1.2 Keaslian &amp; Kualitas — Real Picture</h3>
+          <div id="tentangReal"></div>
+          <p class="hint">Catatan kecil: warna pada foto dapat sedikit berbeda (±5%) karena pencahayaan saat pemotretan dan pengaturan layar HP Anda.</p>
+        </article>
+
+        <article class="profil-card">
+          <h3><span>🕐</span> 1.3 Jam Operasional &amp; Jadwal Pengiriman</h3>
+          <ul>
+            <li><strong>Jam layanan admin:</strong> <span id="profilJam">Senin–Sabtu, 08.00–20.00 WIB</span> <span class="muted">(Minggu &amp; hari libur: dibalas hari kerja berikutnya)</span></li>
+          </ul>
+          <div id="tentangJadwal"></div>
+        </article>
+
+        <article class="profil-card">
+          <h3><span>📍</span> 1.4 Lokasi Pengiriman &amp; Kanal Resmi</h3>
+          <ul>
+            <li><strong>Kota asal pengiriman:</strong> <span id="profilLokasi">Gresik, Jawa Timur</span> <span class="muted">— gunakan kota ini untuk estimasi ongkir di aplikasi ekspedisi.</span></li>
+            <li><strong>Instagram:</strong> <a id="profilInstagram" href="https://www.instagram.com/butik.devan" target="_blank" rel="noopener">@butik.devan</a></li>
+            <li><strong>TikTok:</strong> <a id="profilTiktok" href="https://www.tiktok.com/@butik.devan" target="_blank" rel="noopener">@butik.devan</a></li>
+            <li><strong>Kanal pemesanan resmi:</strong> website ini dan akun media sosial di atas. Hindari bertransaksi dengan akun lain yang mengatasnamakan Butik DEVAN.</li>
+          </ul>
+        </article>
+
+        <article class="profil-card profil-card-wide">
+          <h3><span>↩️</span> 1.5 Kebijakan Retur &amp; Penukaran Ukuran</h3>
+          <div id="tentangRetur"></div>
+          <p class="hint">*Syarat lengkap di atas berlaku untuk semua pembelian di Butik DEVAN. Sebelum checkout, pastikan size cocok dengan size chart di detail produk — atau chat admin dulu, kami bantu sarankan size yang paling pas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="langkah" id="langkah" aria-label="Cara belanja di Butik DEVAN">
+      <div class="section-head">
+        <div>
+          <h2>Cara Belanja</h2>
+          <p>Empat langkah mudah dari HP / tablet Anda:</p>
+        </div>
+      </div>
+      <ol class="langkah-grid">
+        <li><span class="langkah-no">1</span><h3>🖼️ Pilih Koleksi &amp; Size</h3><p>Klik produk baju lukis / kulot, baca bahan, lukisan, dan <strong>size chart (cm)</strong>-nya, lalu pilih ukuran &amp; warna.</p></li>
+        <li><span class="langkah-no">2</span><h3>🛒 Masukkan Keranjang</h3><p>Tambah ke keranjang. Belanja <strong>≥ Rp200.000 gratis ongkir</strong> 🎉</p></li>
+        <li><span class="langkah-no">3</span><h3>💬 Checkout via WhatsApp</h3><p>Isi nama, alamat, dan pembayaran (transfer / e-wallet / COD). Pesananmu otomatis terkirim ke admin.</p></li>
+        <li><span class="langkah-no">4</span><h3>📦 Bayar &amp; Kami Kirim</h3><p>Bayar sebelum <strong>15.00 WIB (Senin–Sabtu)</strong> agar dikirim hari yang sama. Simpan <strong>video unboxing</strong> saat paket tiba ya!</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong id="namaTokoFooter">Butik DEVAN</strong>
+      </div>
+      <div>
+        <h4>Profil &amp; Bantuan</h4>
+        <a class="linklike" href="#tentang">Tentang Butik DEVAN</a><br />
+        <button class="linklike" id="linkWaFooter" type="button">Chat Admin via WhatsApp</button>
+      </div>
+      <div>
+        <h4>Kontak Resmi</h4>
+        <p><span id="footerLokasi">Gresik, Jawa Timur</span><br />
+        Instagram: <a class="linklike" id="footerInstagram" href="https://www.instagram.com/butik.devan" target="_blank" rel="noopener">@butik.devan</a><br />
+        TikTok: <a class="linklike" id="footerTiktok" href="https://www.tiktok.com/@butik.devan" target="_blank" rel="noopener">@butik.devan</a><br />
+        <span id="footerJam">Senin–Sabtu 08.00–20.00 WIB</span></p>
+      </div>
+    </div>
+    <div class="wrap copyright">© <span id="tahun"></span> <span id="namaTokoCopy">Butik DEVAN</span> — hand-painted clothing · premium culottes · pengiriman Senin–Sabtu</div>
+  </footer>
+
+  <!-- Drawer keranjang -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawerKeranjang" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>🛒 Keranjang <span class="muted" id="judulJumlahItem"></span></h2>
+      <button class="icon-btn" id="btnTutupKeranjang" type="button" aria-label="Tutup keranjang">✕</button>
+    </div>
+    <div class="drawer-body" id="isiKeranjang"></div>
+    <div class="drawer-foot" id="kakiKeranjang">
+      <div class="row"><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+      <div class="row"><span>Ongkir</span><strong id="ongkir">Rp0</strong></div>
+      <p class="hint" id="hintOngkir"></p>
+      <div class="row total"><span>Total</span><strong id="totalBelanja">Rp0</strong></div>
+      <button class="btn btn-primary btn-block" id="btnCheckout" type="button">Checkout via WhatsApp →</button>
+      <button class="btn btn-ghost btn-block" id="btnLanjutBelanja" type="button">Lanjut Belanja</button>
+    </div>
+  </aside>
+
+  <!-- Modal detail produk -->
+  <div class="modal" id="modalDetail" hidden role="dialog" aria-modal="true" aria-labelledby="detailNama">
+    <div class="modal-box modal-detail">
+      <button class="icon-btn modal-close" data-tutup="modalDetail" type="button" aria-label="Tutup">✕</button>
+      <div class="detail-media" id="detailMedia"></div>
+      <div class="detail-info">
+        <p class="detail-kat" id="detailKategori"></p>
+        <h2 id="detailNama"></h2>
+        <p class="rating" id="detailRating"></p>
+        <p class="price" id="detailHarga"></p>
+        <p id="detailDeskripsi"></p>
+        <div id="detailTeknis" class="teknis"></div>
+        <label class="pilih-size">Pilih ukuran
+          <select id="detailUkuran" aria-label="Pilih ukuran"></select>
+        </label>
+        <label class="pilih-size">Pilih warna
+          <select id="detailWarna" aria-label="Pilih warna"></select>
+        </label>
+        <div class="qty-row">
+          <span>Jumlah</span>
+          <div class="stepper">
+            <button type="button" id="detailKurang" aria-label="Kurangi jumlah">−</button>
+            <input id="detailJumlah" type="number" min="1" value="1" aria-label="Jumlah produk" />
+            <button type="button" id="detailTambah" aria-label="Tambah jumlah">+</button>
+          </div>
+          <span class="muted" id="detailStok"></span>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-cart" id="detailKeranjang" type="button">+ Keranjang</button>
+          <button class="btn btn-primary" id="detailBeliLangsung" type="button">Beli Langsung</button>
+        </div>
+        <p class="hint">📸 Real picture milik Butik DEVAN. Untuk baju lukis, foto adalah potong yang sama dengan yang dikirim; goresan handmade dapat berbeda halus antar-potong. Ragu soal size? Chat admin dulu ya.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal checkout -->
+  <div class="modal" id="modalCheckout" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutJudul">
+    <div class="modal-box">
+      <button class="icon-btn modal-close" data-tutup="modalCheckout" type="button" aria-label="Tutup">✕</button>
+      <h2 id="checkoutJudul">Checkout</h2>
+      <div id="ringkasanOrder" class="ringkasan"></div>
+      <form id="formCheckout">
+        <label>Nama lengkap *
+          <input name="nama" required placeholder="Nama penerima" autocomplete="name" />
+        </label>
+        <label>No. WhatsApp *
+          <input name="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+        </label>
+        <label>Alamat lengkap *
+          <textarea name="alamat" required rows="3" placeholder="Jalan, RT/RW, kelurahan, kecamatan, kode pos"></textarea>
+        </label>
+        <label>Metode pembayaran
+          <select name="bayar">
+            <option>Transfer Bank</option><option>E-Wallet / QRIS</option><option>COD (Bayar di Tempat)</option>
+          </select>
+        </label>
+        <label>Catatan (opsional)
+          <input name="catatan" placeholder="Contoh: size M (baju lukis sesuai foto)" />
+        </label>
+        <button class="btn btn-wa btn-block" type="submit">💬 Kirim Pesanan ke WhatsApp Admin</button>
+        <p class="hint center">Pesanan akan terkirim sebagai pesan WhatsApp. Bayar sebelum 15.00 WIB (Senin–Sabtu) agar dikirim di hari yang sama.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal sukses -->
+  <div class="modal" id="modalSukses" hidden role="dialog" aria-modal="true">
+    <div class="modal-box sukses">
+      <div class="sukses-icon">✅</div>
+      <h2>Pesanan siap dikirim!</h2>
+      <p>Nomor pesanan: <strong id="nomorOrder"></strong></p>
+      <p class="muted">WhatsApp admin sudah dibuka dengan rincian pesanan Anda. Tekan “Kirim” di WhatsApp untuk menyelesaikan. Simpan video unboxing saat paket diterima ya — untuk keperluan klaim bila ada kendala.</p>
+      <button class="btn btn-primary btn-block" data-tutup="modalSukses" type="button">Selesai — Kembali Belanja</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <button class="fab-wa" id="fabWa" type="button" aria-label="Chat admin via WhatsApp">💬</button>
+
+  <!-- Navigasi bawah khusus HP & Tablet -->
+  <nav class="mobile-nav" aria-label="Navigasi utama">
+    <a href="#" id="navBeranda">🏠<span>Beranda</span></a>
+    <a href="#katalog">👗<span>Koleksi</span></a>
+    <a href="#tentang">💬<span>Tentang</span></a>
+    <button type="button" id="btnKeranjangMobile" aria-label="Buka keranjang belanja">🛒<span>Keranjang</span><span class="badge-mob" hidden>0</span></button>
+    <button type="button" id="btnChatMobile" aria-label="Chat admin via WhatsApp">📲<span>Chat Admin</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

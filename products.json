@@ -1,0 +1,514 @@
+[
+  {
+    "id": "l1",
+    "nama": "Baju Lukis Sakura Cabang Penuh",
+    "kategori": "Baju Lukis",
+    "harga": 285000,
+    "hargaCoret": 375000,
+    "stok": 6,
+    "emoji": "🌸",
+    "badge": "Limited",
+    "rating": 4.9,
+    "terjual": 640,
+    "gambar": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Blouse lukis tangan motif cabang sakura yang feminin dan sopan. Karya pakai yang tidak pasaran — saat dipakai, Anda membawa lukisan kecil di badan Anda.",
+    "bahan": "Katun prima premium dasar putih — adem, menyerap keringat, permukaan halus cocok untuk lukisan tangan",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif cabang sakura pink lembut dari bahu hingga dada. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Potongan longgar sopan, kerah bulat, lengan panjang dengan manset kancing, ujung bawah melengkung menutup pinggul",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Putih"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 96 cm, PB 68 cm, PL 55 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 100 cm, PB 70 cm, PL 56 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 106 cm, PB 70 cm, PL 57 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LD 112 cm, PB 73 cm, PL 57 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai size M",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l2",
+    "nama": "Tunik Lukis Burung & Ranting",
+    "kategori": "Baju Lukis",
+    "harga": 325000,
+    "hargaCoret": 425000,
+    "stok": 5,
+    "emoji": "🐦",
+    "badge": "Unik",
+    "rating": 4.9,
+    "terjual": 480,
+    "gambar": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Tunik lukis tangan bergambar burung kecil bertengger di ranting — detailnya halus dan menenangkan. Panjang sopan, nyaman untuk harian premium.",
+    "bahan": "Katun linen premium warna sage — adem, jatuh natural, tekstur serat alami",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif burung dan ranting dengan detail bulu halus. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Cutting tunik longgar, belahan samping, kancing depan aktif (busui friendly), saku samping",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Sage"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 98 cm, PB 95 cm, PL 55 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 102 cm, PB 97 cm, PL 56 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 108 cm, PB 97 cm, PL 57 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LD 114 cm, PB 100 cm, PL 57 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai size M",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l3",
+    "nama": "Blouse Lukis Mega Mendung Kontemporer",
+    "kategori": "Baju Lukis",
+    "harga": 299000,
+    "hargaCoret": 389000,
+    "stok": 7,
+    "emoji": "🌊",
+    "badge": "Best Seller",
+    "rating": 4.8,
+    "terjual": 820,
+    "gambar": "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Motif awan mega mendung khas pesisir Cirebon, dilukis ulang secara kontemporer dengan gradasi biru yang teduh. Budaya bertemu gaya harian.",
+    "bahan": "Rayon twill premium dasar biru muda — sangat adem, jatuh, dan menyerap keringat",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif mega mendung biru bertingkat sentuhan kontemporer. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Cutting regular flowy, kerah V modest, lengan balon manset karet",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Biru Muda",
+      "Putih"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 96 cm, PB 68 cm, PL 52 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 100 cm, PB 70 cm, PL 53 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 106 cm, PB 70 cm, PL 54 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LD 112 cm, PB 73 cm, PL 54 cm"
+      }
+    ],
+    "infoModel": "Model TB 163 cm / BB 54 kg memakai size M, warna Biru Muda",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l4",
+    "nama": "Kemeja Lukis Ombak Laut",
+    "kategori": "Baju Lukis",
+    "harga": 279000,
+    "hargaCoret": 365000,
+    "stok": 8,
+    "emoji": "🌊",
+    "badge": "",
+    "rating": 4.8,
+    "terjual": 560,
+    "gambar": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Kemeja lukis tangan ombak laut bergelombang biru-kehijauan di punggung dan dada. Statement piece yang tetap sopan dan rapi untuk kerja semi-formal.",
+    "bahan": "Katun poplin premium — kokoh, adem, tidak nerawang, permukaan rata ideal untuk lukisan",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif ombak laut bergelombang di dada/punggung. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Cutting kemeja regular, kerah kemeja, kancing batok depan penuh, lengan panjang manset kancing",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Putih",
+      "Sky"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 100 cm, PB 72 cm, PL 58 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 104 cm, PB 74 cm, PL 59 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 110 cm, PB 74 cm, PL 60 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LD 116 cm, PB 76 cm, PL 60 cm"
+      }
+    ],
+    "infoModel": "Model TB 167 cm / BB 56 kg memakai size M",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l5",
+    "nama": "Tunik Lukis Daun Monstera",
+    "kategori": "Baju Lukis",
+    "harga": 315000,
+    "hargaCoret": 410000,
+    "stok": 6,
+    "emoji": "🍃",
+    "badge": "Baru",
+    "rating": 4.9,
+    "terjual": 310,
+    "gambar": "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Daun monstera tropis dilukis besar dan berani di atas tunik flowy — segar, artistik, dan langsung mencuri perhatian tanpa berlebihan.",
+    "bahan": "Katun rayon premium warna cream — adem, ringan, jatuh flowy",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif daun monstera tropis berukuran besar. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Cutting A-line longgar, lengan 3/4, belahan samping, tali pinggang lepas",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Cream",
+      "Matcha"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 100 cm, PB 95 cm, PL 45 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 104 cm, PB 97 cm, PL 46 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 110 cm, PB 97 cm, PL 47 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LD 116 cm, PB 100 cm, PL 47 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai size M, warna Cream",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l6",
+    "nama": "Blouse Lukis Kupu-Kupu Lembut",
+    "kategori": "Baju Lukis",
+    "harga": 265000,
+    "hargaCoret": 345000,
+    "stok": 9,
+    "emoji": "🦋",
+    "badge": "Promo",
+    "rating": 4.7,
+    "terjual": 720,
+    "gambar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Sekawanan kupu-kupu kecil warna-warni pastel dilukis menyebar manis di blouse yang ringan. Manis tanpa terlihat berlebihan.",
+    "bahan": "Rayon premium dasar dusty pink — adem, lembut, dan flowy",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif kupu-kupu pastel beragam ukuran. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Cutting regular feminin, kerah bulat dengan aksen renda kecil, lengan pendek puff sopan",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L"
+    ],
+    "warna": [
+      "Dusty Pink"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LD 94 cm, PB 65 cm, PL 28 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LD 98 cm, PB 67 cm, PL 29 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LD 104 cm, PB 67 cm, PL 30 cm"
+      }
+    ],
+    "infoModel": "Model TB 160 cm / BB 52 kg memakai size S",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l7",
+    "nama": "Atasan Lukis Abstrak Earth Tone",
+    "kategori": "Baju Lukis",
+    "harga": 295000,
+    "hargaCoret": 385000,
+    "stok": 5,
+    "emoji": "🎨",
+    "badge": "Limited",
+    "rating": 4.8,
+    "terjual": 290,
+    "gambar": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Goresan abstrak earth tone — terracotta, ochre, dan cokelat tanah — untuk Anda yang menyukai seni wearable yang tenang dan berkelas.",
+    "bahan": "Katun linen premium warna broken white — adem, kokoh lembut, dan ideal sebagai kanvas lukis",
+    "lukis": "Hand painting dengan cat tekstil khusus, motif abstrak earth tone sapuan kuas bebas. Dilukis satu per satu — bukan sablon/print massal, tiap potong unik.",
+    "fit": "Potongan loose artsy, leher bulat, lengan panjang longgar, ujung bawah asimetris halus",
+    "ukuranTersedia": [
+      "All Size"
+    ],
+    "warna": [
+      "Broken White"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "All Size",
+        "detail": "LD 115 cm (potongan longgar), PB 75 cm, PL 55 cm"
+      }
+    ],
+    "infoModel": "Model TB 168 cm / BB 57 kg memakai All Size",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh."
+  },
+  {
+    "id": "l8",
+    "nama": "Kemeja Lukis Signature DEVAN (1 Pcs)",
+    "kategori": "Baju Lukis",
+    "harga": 425000,
+    "hargaCoret": 550000,
+    "stok": 1,
+    "emoji": "⭐",
+    "badge": "1 Pcs · Limited",
+    "rating": 5,
+    "terjual": 120,
+    "gambar": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Koleksi signature Butik DEVAN: hanya SATU potong untuk motif ini. Begitu terjual, motif tidak akan dilukis ulang persis sama — benar-benar one of a kind.",
+    "bahan": "Katun prima premium pilihan — permukaan terbaik untuk detail lukisan halus",
+    "lukis": "Hand painting signature DEVAN — motif eksklusif satu-satunya, ditandatangani pelukis di bagian bawah belakang baju.",
+    "fit": "Tailored regular rapi, kancing depan penuh, lengan panjang manset, saku dada dengan aksen lukis kecil",
+    "ukuranTersedia": [
+      "M"
+    ],
+    "warna": [
+      "Putih Signature"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "M",
+        "detail": "LD 102 cm, PB 74 cm, PL 59 cm"
+      }
+    ],
+    "infoModel": "Model TB 167 cm / BB 56 kg memakai size M (satu-satunya potong)",
+    "perawatan": "Cuci dengan tangan, balik pakaian (lukisan di dalam) saat mencuci, jangan disikat/kucek area lukisan, setrika dari balik kain suhu rendah, keringkan di tempat teduh. Simpan digantung agar lukisan tidak terlipat lama."
+  },
+  {
+    "id": "c1",
+    "nama": "Kulot Linen Premium Highwaist",
+    "kategori": "Kulot",
+    "harga": 215000,
+    "hargaCoret": 285000,
+    "stok": 18,
+    "emoji": "👖",
+    "badge": "Best Seller",
+    "rating": 4.9,
+    "terjual": 1640,
+    "gambar": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Kulot linen highwaist dengan kaki lebar yang anggun dan adem — pasangan sempurna untuk baju lukis DEVAN maupun tunik harian.",
+    "bahan": "Katun linen premium — adem, jatuh natural, tekstur serat alami, tidak mudah lecek",
+    "fit": "Highwaist dengan kancing & resleting depan, karet belakang, saku samping, palazzo lebar sopan",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Beige",
+      "Hitam",
+      "Army",
+      "Terracotta"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LP 68 cm, Panjang 100 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LP 72 cm, Panjang 102 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LP 78 cm, Panjang 102 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LP 84 cm, Panjang 104 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai size M, warna Beige",
+    "perawatan": "Cuci terpisah dengan tangan untuk pemakaian pertama, jangan pakai pemutih, peras lembut, setrika suhu sedang."
+  },
+  {
+    "id": "c2",
+    "nama": "Kulot Scuba Palazzo Basic",
+    "kategori": "Kulot",
+    "harga": 185000,
+    "hargaCoret": 245000,
+    "stok": 24,
+    "emoji": "🩳",
+    "badge": "",
+    "rating": 4.7,
+    "terjual": 980,
+    "gambar": "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Kulot scuba basic warna netral yang jatuh rapi dan tidak gerah. Staple andalan untuk mix & match dengan semua koleksi baju lukis kami.",
+    "bahan": "Scuba crepe premium — jatuh tegak, elastis ringan, tidak nerawang, tidak mudah kusut",
+    "fit": "Pinggang full karet dengan tali hias depan, kaki palazzo lebar, saku samping",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Hitam",
+      "Abu",
+      "Navy",
+      "Cream"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LP 60–82 cm (karet), Panjang 98 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LP 62–88 cm, Panjang 100 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LP 64–94 cm, Panjang 100 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LP 66–100 cm, Panjang 102 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai size M, warna Hitam",
+    "perawatan": "Cuci terpisah dengan tangan untuk pemakaian pertama, jangan pakai pemutih, peras lembut, setrika suhu sedang."
+  },
+  {
+    "id": "c3",
+    "nama": "Kulot Katun Twill Wide Leg",
+    "kategori": "Kulot",
+    "harga": 205000,
+    "hargaCoret": 270000,
+    "stok": 15,
+    "emoji": "🌿",
+    "badge": "Baru",
+    "rating": 4.8,
+    "terjual": 540,
+    "gambar": "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Kulot katun twill wide-leg bertekstur tegas namun tetap flowy, dengan jahitan butik yang rapi. Pilihan smart-casual untuk kerja dan jalan.",
+    "bahan": "Katun twill premium — kokoh, adem, jatuh tegak, dan awet dicuci",
+    "fit": "Highwaist, resleting & kancing depan, ban pinggang flat, kaki wide-leg lurus, saku samping",
+    "ukuranTersedia": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "warna": [
+      "Khaki",
+      "Hitam",
+      "Denim Blue"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "S",
+        "detail": "LP 68 cm, Panjang 101 cm"
+      },
+      {
+        "ukuran": "M",
+        "detail": "LP 72 cm, Panjang 103 cm"
+      },
+      {
+        "ukuran": "L",
+        "detail": "LP 78 cm, Panjang 103 cm"
+      },
+      {
+        "ukuran": "XL",
+        "detail": "LP 84 cm, Panjang 105 cm"
+      }
+    ],
+    "infoModel": "Model TB 166 cm / BB 56 kg memakai size M, warna Khaki",
+    "perawatan": "Cuci terpisah dengan tangan untuk pemakaian pertama, jangan pakai pemutih, peras lembut, setrika suhu sedang."
+  },
+  {
+    "id": "c4",
+    "nama": "Kulot Plisket Premium Wide Leg",
+    "kategori": "Kulot",
+    "harga": 195000,
+    "hargaCoret": 260000,
+    "stok": 14,
+    "emoji": "✨",
+    "badge": "Promo",
+    "rating": 4.8,
+    "terjual": 760,
+    "gambar": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=70",
+    "deskripsi": "Kulot plisket wide-leg dengan lipatan permanen yang flowy dan elegan. Bergerak anggun — favorit untuk acara dan foto OOTD.",
+    "bahan": "Hyget premium plisket permanen matte — jatuh, tidak mudah kusut, kilau matte elegan",
+    "fit": "Pinggang full karet melar, kaki wide-leg plisket penuh, panjang semata kaki",
+    "ukuranTersedia": [
+      "All Size"
+    ],
+    "warna": [
+      "Milo",
+      "Hitam",
+      "Sage",
+      "Maroon"
+    ],
+    "sizeChart": [
+      {
+        "ukuran": "All Size",
+        "detail": "LP 62–108 cm (karet melar), Panjang 98 cm"
+      }
+    ],
+    "infoModel": "Model TB 165 cm / BB 55 kg memakai All Size, warna Milo",
+    "perawatan": "Jangan setrika langsung di lipatan plisket. Cuci dengan tangan dan jemur digantung."
+  }
+]
